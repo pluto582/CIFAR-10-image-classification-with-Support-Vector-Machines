@@ -162,7 +162,7 @@ if run_tests:
     for C, lr in [(0.0001, 1), (0.001, 0.1), (0.01, 0.01), (0.1, 0.001), (1, 0.0001)]:
         run(f"linear C{C}", MyLinearSVM(C=C, lr=lr, steps=1000))
         print("cost every 50 steps: " + ", ".join(f"{c:.4g}" for c in results[f"linear C{C}"]["costs"][::50]))
-    #best choice seems to be:
+    #best choice seems to be: 0.01, 0.01
 
     #poly degree and C
     print("\nTEST 4")
@@ -170,7 +170,7 @@ if run_tests:
                  (3, 0.0000001), (3, 0.000001), (3, 0.00001),
                  (4, 0.000000001), (4, 0.00000001), (4, 0.0000001)]:
         run(f"poly d{d} C{C}", SVC(kernel=poly(d), C=C))
-    #best choice seems to be:0.01 , 0.01
+    #best choice seems to be: d2 C0.0001
 
     #rbf sigma
     print("\nTEST 5")
