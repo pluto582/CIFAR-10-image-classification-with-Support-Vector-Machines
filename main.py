@@ -142,7 +142,7 @@ def run(name, model):
 
 # tests i ran to choose hyperparameters
 
-run_tests = True
+run_tests = False
 
 if run_tests:
     #learning rate
@@ -282,3 +282,14 @@ for ax, i in zip(axes.flat, np.concatenate([right, wrong])):
 plt.tight_layout()
 plt.savefig("examples.png", dpi=150)
 print("\nsaved: examples.png")
+
+
+#extra run: best svm with more images
+n_more = 50000
+pca = PCA(n_components = 0.91)
+x_more = pca.fit_transform(x_train[:n_more])
+start = time.perf_counter()
+model = SVC(kernel="rbf", gamma=1 / (2 * sigma_rbf ** 2), C=C_rbf, cache_size=2000)
+model.fit(x_more, y_train[:n_more])
+print("rbf with", n_more, "images, time:", time.perf_counter() - start)
+print("test:", model.score(pca.transform(x_test), y_test))
